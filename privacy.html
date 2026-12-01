@@ -13,15 +13,16 @@
 </head>
 <body>
 <h1>Privacy Policy</h1>
-<p class="muted">My Vacation · Last updated: 4 November 2026</p>
+<p class="muted">My Vacation · Last updated: 1 December 2026</p>
 
 <div class="summary">
 <p><b>The short version</b></p>
 <ul>
   <li>My Vacation works on your phone without an account. Your photos stay on the phone unless you use an online feature.</li>
   <li>Photos in Cloud Backup, share links and group trips are end-to-end encrypted: we store files we can't open. We see a photo only if someone reports it and chooses to send us a copy or the link's key, or if you choose an unencrypted chat preview for a link.</li>
+  <li>The Feed is different: what you post there (and your Feed profile) is a public copy, not encrypted, seen by everyone in the app after a person has checked it. Posting and commenting are for people 16 and over.</li>
   <li>No ads, no advertising IDs, no selling or sharing of personal data, no tracking across other companies' apps or websites.</li>
-  <li>We collect usage statistics that aren't linked to your account (you can turn them off) and crash reports, through Google Firebase.</li>
+  <li>We collect usage statistics that aren't linked to your account (in the EEA, Switzerland, Türkiye, Canada, Vietnam and mainland China only if you allow it; anyone can turn them off) and crash reports, through Google Firebase.</li>
   <li>You can export or delete your online data in Settings → Manage account.</li>
 </ul>
 </div>
@@ -36,6 +37,7 @@
   <li><a href="#links">Share links</a></li>
   <li><a href="#groups">Group trips</a></li>
   <li><a href="#backup">Cloud Backup</a></li>
+  <li><a href="#feed">The Feed</a></li>
   <li><a href="#reports">Reports and moderation</a></li>
   <li><a href="#purchases">Purchases</a></li>
   <li><a href="#diagnostics">Logs, crash reports and Report a problem</a></li>
@@ -70,7 +72,7 @@
   <li><b>Camera</b>: to take your morning, day and evening photos inside the app.</li>
   <li><b>Picking from the gallery</b>: uses the system photo picker, so the app only receives the photo you choose. It reads that photo's capture date to check it was taken during the current slot.</li>
   <li><b>Saving to Photos</b>: on iPhone the app asks for add-only access to save a finished collage or film. It never reads your library.</li>
-  <li><b>Notifications</b>: photo reminders are scheduled on your device. If you use group trips or share links, our server can also send you a push notification (for example "Your group trip is open") through Firebase Cloud Messaging (Google), which uses Apple's push service on iPhone. For that we store your device's push token. Notification texts never contain photos or names.</li>
+  <li><b>Notifications</b>: photo reminders are scheduled on your device. If you use group trips or share links, our server can also send you a push notification (for example "Your group trip is open") through Firebase Cloud Messaging (Google), which uses Apple's push service on iPhone. For that we store your device's push token. Notifications never contain photos. Reminder, link and group trip notifications contain no names; Feed notifications can contain public nicknames and post titles (<a href="#feed-notifications">section 8</a>).</li>
 </ul>
 <p>You can withdraw any of these permissions in the system settings at any time.</p>
 
@@ -98,41 +100,99 @@
 <h2 id="backup">7. Cloud Backup</h2>
 <p>Cloud Backup is part of My Vacation+ and is being rolled out. If you turn it on, your trips and photos are encrypted on your phone with a key only you hold (your recovery key) before upload. We store only encrypted files, their sizes and dates, and cannot read them. If you lose your phone and your recovery key, we cannot recover the backup.</p>
 
-<h2 id="reports">8. Reports and moderation</h2>
+<h2 id="feed">8. The Feed</h2>
+<p>The Feed is where people post finished works from their trips for others in the app to see. Using it is optional. <b>What you post to the Feed is not end-to-end encrypted:</b> it is a copy that we, our providers and everyone who uses the app can see. Your trips, your other photos and your group trips stay on your phone or encrypted; only the work you choose to post leaves.</p>
+<p>The Feed is shown only inside the app, to people using it with an account (the app creates one quietly, <a href="#account">section 4</a>). There is no public web page for it and search engines can't see it. Pictures load through links that expire after an hour.</p>
+
+<h3 id="feed-profile">Your Feed profile</h3>
+<p>To post or comment you set up a Feed profile. We store:</p>
+<ul>
+  <li>your nickname (a person checks it before others see it; until then others see "member");</li>
+  <li>your avatar, built from the app's own stickers, frames and colours. No photo of you is needed, and photo avatars aren't offered;</li>
+  <li>your profile background, and when you agreed to the community rules;</li>
+  <li>your <b>birth year</b>, asked once. We use it only to check the age rules below, never show it, and it can't be changed in the app;</li>
+  <li>if you add them: trip stickers (cut-outs you made from your own photos) shown on your profile, and with My Vacation+ a tagline and a Trip Film cover (a person checks both first), up to three pinned posts, a seal colour and a moving ring.</li>
+</ul>
+<p><b>Who sees it:</b> everyone in the app sees your nickname, avatar, background, stickers, tagline, cover, live posts, how many posts, followers and people you follow you have, a mark if you have My Vacation+, the "Creator" mark if we invited you, and your passport if it's public. Nobody sees your birth year, your trips or photos you didn't post.</p>
+
+<h3 id="feed-posts">Posts, seals and follows</h3>
+<ul>
+  <li><b>Posts.</b> A post is a finished collage, Trip Film or sticker pack made on your phone, only from photos you took with the app's camera. Works with photos from the gallery can't be posted, and "Baby's first year" and "School year" trips can't be posted at all. We store the post's files (on Cloudflare R2, not encrypted), the title, the kind of trip, the format, the country if you choose to show it (never a place), your comment settings, the status (in review, live, not published, taken down) with the reason, the first and last day of the trip (only to protect people in group trips, never shown) and the counts of seals and comments.</li>
+  <li><b>Seals</b> (likes): who sealed which post and when. The post's author sees the nicknames of people who sealed it in Activity.</li>
+  <li><b>Follows</b>: who follows whom. The counts are public; the person you follow sees your nickname in Activity.</li>
+  <li><b>Hidden posts and blocks</b>: the posts you hid and the people you blocked, so we stop showing them to you.</li>
+</ul>
+
+<h3 id="feed-comments">Comments</h3>
+<p>Comments are text and emoji, up to 500 characters, without links. We store the text, the post, the comment it answers, its state, the time, seals on it and the people it mentions with @nickname (we tell them). A comment is visible to everyone in the app once approved; while it waits for review only you see it; a comment held for the post's author is seen by you and the author.</p>
+<p>Post authors can turn comments off, allow only people they follow, approve every comment themselves, pin one, delete one, or delete one and block its writer. They can also keep a list of hidden words; comments containing them wait for their approval. That list is stored on our server.</p>
+
+<h3 id="passport">Passport stamps</h3>
+<p>Passport stamps show which countries your trips reached. It is <b>off</b> until you turn it on (the app asks once, after your first trip starts; you can change it in Settings). While it is on and a trip is running, the app sends a check-in up to three times a day with:</p>
+<ul>
+  <li>the country code of the mobile network your phone is registered on (read without any permission; on iPhone it is often not available);</li>
+  <li>the local date, how many photos you took with the app's camera that day, and a one-way code of the trip, so we can't tell which trip it is.</li>
+</ul>
+<p>The app never sends GPS or coordinates. Our server adds the country of your internet connection, which Cloudflare reports with the request; the check-in doesn't keep your IP address. A check-in counts when two of these countries agree, and a country becomes a stamp after two different days of the same trip. We store each check-in (the countries, the result, the date, the phone) and each stamp (country and month). Check-ins that would need impossible travel speeds are marked, and three such trips pause new stamps until a person looks; we can remove a stamp.</p>
+<p>Your stamps show on your profile unless you turn off "Show on my profile". Others see the country, the month and how many of your posts are from there, never your trips or dates. Turning stamps off stops check-ins and hides your passport from others; what was collected stays until you delete your account.</p>
+
+<h3 id="feed-groups">Posting from a group trip</h3>
+<p>From a group trip you can post only a work made from your own photos, after the trip opens. When you send it for review, everyone who is or was in the trip is told and can ask to take it down ("I'm in these photos" or "My child is in it"), before or after it goes live; it comes down at once, and "My child is in it" also goes to us. Any member can keep the trip off the Feed. A block between you and any member also stops you posting that trip.</p>
+<p>For this we store who was in the trip when you posted (random account IDs, not names), any take-down request with its reason, and who turned on "keep off the Feed". This list stays with the post even if the trip is deleted, so the protection keeps working. The post shows "Group trip · N people", never names. The group's photos, names and trip name stay end-to-end encrypted: only the finished work you post leaves encryption.</p>
+
+<h3 id="feed-notifications">Activity and notifications</h3>
+<p>Activity is your Feed inbox. We store each item (its kind, the post or comment, the account IDs of the last three people, a count, whether you read it) and your notification settings: the choice per kind, quiet hours (22:00–08:00 unless you change them), your phone's time zone, a pause, the time of your next photo reminder (so we don't send a Feed push right next to it) and how many pushes we sent you that day. Feed pushes can include public nicknames and post titles. Pushes about group trips carry no text from us: your phone writes it from the encrypted group data.</p>
+
+<h3 id="feed-moderation">How the Feed is checked</h3>
+<p>A person (today, the developer, every day) looks at every post, nickname, tagline and profile cover before anyone else sees it, and at comments too unless a post's author approves them. We use <b>no automated content filter, AI model or outside moderation service</b> to judge Feed content; if that changes, we will update this policy first. Trip stickers on a profile are reviewed the same way and show only after a person approves them; we can remove them.</p>
+<p>We keep what we decided, why and when, and our log of moderation actions. Posts, comments and profiles can be reported in the app, and a person can be blocked; we store who reported, the reason and our decision. If content appears to be child sexual abuse material, we hide it, keep it as evidence, close the account and report it as described in <a href="#reports">section 9</a>. The rules and how to appeal are in the <a href="terms.html#community-rules">Terms of Use</a>.</p>
+
+<h3 id="feed-age">Age</h3>
+<p>You can look at the Feed, seal and follow from 13 (or the age your country sets, <a href="#children">section 19</a>). You can post and comment from 16. We ask for the birth year once, before the Feed opens. Under 13 the Feed is closed for your account. From 13 to 15 your profile and passport are private until you turn 16. People under 16 can still have a profile (nickname, avatar, background, trip stickers, passport) but can't post or comment.</p>
+
+<h3 id="feed-delete">Deleting Feed data</h3>
+<ul>
+  <li><b>A post:</b> delete it in your profile. It disappears at once and its files are deleted. A short record (title, status, dates) stays until you delete your account.</li>
+  <li><b>A comment:</b> it disappears at once with its replies. The text is erased from our database 30 days after you delete the comment; until then it is shown to no one. Comments that weren't published are kept the same way.</li>
+  <li><b>Your account:</b> deleting it removes your profile, posts and their files, your comments and their replies, comments on your posts, your seals, follows, hidden posts and hidden words, Activity, notification settings and passport check-ins and stamps. <b>What stays:</b> posts and comments kept as evidence of child sexual abuse (<a href="#retention">section 14</a>), and reports you sent with our decisions on them.</li>
+</ul>
+
+<h2 id="reports">9. Reports and moderation</h2>
 <p>Because shared photos are encrypted, we can only look at one if someone reports it and chooses to let us:</p>
 <ul>
   <li>on a share link page, the reporter can include the link's key; in a group trip, the reporter can send a copy of the photo (the app asks first). Reports can also include a short note and, if the reporter wants a reply, an email address;</li>
   <li>a report about a name sends a copy of that name;</li>
   <li>to stop the same person reporting many times we keep a one-way hash of the reporter's IP address (salted daily), never the address itself;</li>
-  <li>only we, as moderator, can see these copies. How long they are kept is in <a href="#retention">section 13</a>.</li>
+  <li>only we, as moderator, can see these copies. How long they are kept is in <a href="#retention">section 14</a>.</li>
 </ul>
 <p>If the content appears to be child sexual abuse material, we report it to the National Center for Missing &amp; Exploited Children (NCMEC) and, where the law requires, to other authorities, and keep the evidence as the law requires. The rules for shared photos and how decisions and appeals work are in the <a href="terms.html#community-rules">Terms of Use</a>.</p>
 
-<h2 id="purchases">9. Purchases</h2>
+<h2 id="purchases">10. Purchases</h2>
 <p>My Vacation+ is bought through the App Store or Google Play; we never see your name, payment details or billing address. To unlock features on our server (Cloud Backup, group trips), the app sends us the store's purchase proof, which we check with Apple or Google. We keep a one-way hash of the purchase ID, the product, the plan, whether it's a trial, whether it renews, and when it expires. Apple and Google also tell our server when a subscription renews, ends or is refunded.</p>
 
-<h2 id="diagnostics">10. Logs, crash reports and Report a problem</h2>
+<h2 id="diagnostics">11. Logs, crash reports and Report a problem</h2>
 <p><b>Server logs.</b> Our server keeps short technical logs of each request: the time, the address it called, the result, the platform and the IP address. They contain no photos and no content you write, and help us keep the service working and safe.</p>
 <p><b>Crash reports.</b> If the app crashes, it sends a crash report to Firebase Crashlytics (Google): the device model, OS version, app version, a random installation ID, the technical details of the crash and a short log of what the app did just before it (which screens were opened and which actions ran). Reports contain no photos, vacation names or anything you type, and are not linked to your account. Crash reports can't be turned off in the app; they are how we learn that the app broke on someone's phone.</p>
 <p><b>Report a problem.</b> Settings → Report a problem lets you send us a note; after a crash the app also offers it once on the next launch. Nothing is sent until you press Send. The report contains the text you write, the details of the last crash if you leave "Attach the error" on, and technical diagnostics: app version, OS version, device model, app language, the screen you came from and the app's last 50 log entries (no photos and no vacation content). "Show what's sent" shows all of it before you send. You choose how to send it: through Crashlytics, or by email from your own mail app, in which case we also see your email address and use it only to reply.</p>
 <p><b>Settings.</b> Firebase Remote Config (Google) tells the app which settings and features to use. It uses the same random installation ID and no personal content.</p>
 
-<h2 id="analytics">11. Usage statistics</h2>
+<h2 id="analytics">12. Usage statistics</h2>
 <p>To learn which parts of the app people use and where they get stuck, the app sends usage statistics to Google Analytics for Firebase (Google).</p>
 <ul>
-  <li><b>What is sent:</b> counts of things that happen in the app, such as "a vacation was created" (with its type, planned length and whether reminders are on), "a photo was sealed" (morning, day or evening; camera or gallery; which day of the trip), "a slot was missed", "a collage was shared" (the kind of image and the app it went to) and which screens were opened. Google adds the device model, OS and app version, language, a coarse region derived from the connection and a random app-instance ID that resets when the app is reinstalled.</li>
+  <li><b>What is sent:</b> counts of things that happen in the app, such as "a vacation was created" (with its type, planned length and whether reminders are on), "a photo was sealed" (morning, day or evening; camera or gallery; which day of the trip), "a slot was missed", "a collage was shared" (the kind of image and the app it went to), Feed actions such as opening the Feed, sealing or following (never which post or person), the country code of a passport stamp you open, and which screens were opened. Google adds the device model, OS and app version, language, a coarse region derived from the connection and a random app-instance ID that resets when the app is reinstalled.</li>
   <li><b>What is never sent:</b> photos, vacation names, file names or anything you type. The app does not collect the advertising ID (IDFA on iPhone, the Android advertising ID or Android ID), turns off Google's advertising features, does not link statistics to your account and does not track you across other companies' apps or websites.</li>
-  <li><b>How to turn it off:</b> Settings → Usage statistics. From then on nothing is sent.</li>
+  <li><b>Where we ask first:</b> in the European Economic Area, Switzerland, Türkiye, Canada, Vietnam and mainland China, nothing is sent until you tap Allow on a one-time screen at the end of the first screens (or on the first launch after an update, if you already had the app); Don't allow keeps it off. We tell where you are from your App Store or Google Play account's country and your phone's region setting, never from your IP address. Elsewhere usage statistics are on unless you turn them off.</li>
+  <li><b>How to change it:</b> Settings → Usage statistics, at any time. While it's off nothing is sent. We count a yes (where it was given), never a no.</li>
 </ul>
 
-<h2 id="on-device">12. Processing that never leaves your phone</h2>
+<h2 id="on-device">13. Processing that never leaves your phone</h2>
 <ul>
   <li><b>Stickers.</b> To cut a person or object out of a photo, the app uses the phone's built-in image segmentation (Apple Vision on iPhone, Google ML Kit on Android). It finds the outline of the subject in that one photo. It does not recognise who anyone is, does not create a face template, face print or any other biometric identifier, and nothing is sent to us or to Google or Apple.</li>
   <li><b>Sensitive-photo warnings.</b> On supported phones, the app can check a photo for nudity before you share it and when others share it with you, and blur it until you tap: on iPhone with Apple's Sensitive Content Analysis when you have turned on Sensitive Content Warnings, on Android with an on-device model as we roll it out. The result stays on the phone. We may receive a count, in the usage statistics, of how often a blur happened or would have happened, never the photo or a score.</li>
   <li><b>Trip Film, collages and reveals</b> are made on your phone.</li>
 </ul>
 
-<h2 id="retention">13. How long we keep data</h2>
+<h2 id="retention">14. How long we keep data</h2>
 <div class="table-wrap">
 <table>
   <tr><th>Data</th><th>Kept</th></tr>
@@ -143,8 +203,14 @@
   <tr><td>Link visitor hash</td><td>One day</td></tr>
   <tr><td>Group trip photos and details</td><td>While the trip exists. Your photos go when you remove them, leave without keeping them or delete your account. The trip itself is deleted when the organizer deletes it, or when the organizer deletes their account and no other member is left.</td></tr>
   <tr><td>Cloud Backup</td><td>The latest backup until you delete it or your account; older versions are removed after 7 days</td></tr>
+  <tr><td>Feed profile, posts, seals, follows, hidden posts, comments, hidden words, Activity and notification settings</td><td>Until you delete them or your account (<a href="#feed-delete">section 8</a>)</td></tr>
+  <tr><td>Files of a Feed post that you deleted, that wasn't published or that was taken down</td><td>Deleted at once. A short record (title, status, reason, dates) stays until you delete your account</td></tr>
+  <tr><td>Deleted and unpublished comments</td><td>Hidden from everyone at once. A deleted comment's text is erased 30 days after you delete it; an unpublished comment's text stays until you delete your account</td></tr>
+  <tr><td>Passport check-ins and stamps</td><td>Until you delete your account, even if you turn stamps off</td></tr>
+  <tr><td>Who was in a group trip when a post was made, and take-down requests</td><td>As long as the post's record exists; a member's own entry goes when that member deletes their account</td></tr>
+  <tr><td>Feed posts and comments kept as evidence of child sexual abuse</td><td>One year from the decision, as US law (18 U.S.C. §2258A) requires, or longer if an authority asks us in writing; they stay even if the account is deleted, and are removed when the year ends</td></tr>
   <tr><td>Report evidence: photo copies, link keys, copied names, reporters' email addresses</td><td>30 days after the report, unless the content appears illegal: then one year, as US law (18 U.S.C. §2258A) requires after a report to NCMEC, or longer if an authority asks us in writing to keep it</td></tr>
-  <tr><td>Report and moderation records (what was reported, why, the note, the decision), and our log of moderation actions</td><td>As long as needed to handle appeals, repeat abuse and legal claims</td></tr>
+  <tr><td>Report and moderation records (what was reported, why, the note, the decision; for the Feed also the review queue and its decisions), and our log of moderation actions</td><td>As long as needed to handle appeals, repeat abuse and legal claims</td></tr>
   <tr><td>Purchase records</td><td>Until you delete the account</td></tr>
   <tr><td>Server logs</td><td>Up to 30 days, at our hosting provider</td></tr>
   <tr><td>Crash reports</td><td>90 days</td></tr>
@@ -154,7 +220,7 @@
 </table>
 </div>
 
-<h2 id="providers">14. Service providers and disclosures</h2>
+<h2 id="providers">15. Service providers and disclosures</h2>
 <p>We use these companies to run My Vacation. They process data only on our instructions, under their data-processing terms:</p>
 <ul>
   <li>Railway (USA): hosts our server and its database;</li>
@@ -166,26 +232,27 @@
 <p>Apple and Google also process your purchase as the store you bought from, under their own privacy policies.</p>
 <p>Apart from these providers, we disclose data only: to NCMEC or authorities when we report illegal content; in answer to a valid legal request that binds us; to protect someone's life or safety; or to a successor if the app is ever transferred, who must keep this policy's promises. <b>We do not sell personal data and do not share it for advertising.</b></p>
 
-<h2 id="transfers">15. International transfers</h2>
+<h2 id="transfers">16. International transfers</h2>
 <p>We work from Israel and our providers store data in the United States and other countries, so your data may be processed outside your country. We rely on the safeguards each law provides: for data from the EU, EEA, UK and Switzerland, adequacy decisions (Israel has one, and US companies certified under the EU–US Data Privacy Framework and its UK and Swiss extensions) and otherwise the European Commission's Standard Contractual Clauses (with the UK addendum) in our providers' terms. The regional sections describe other countries' rules. Data that is end-to-end encrypted cannot be read by any provider wherever it is stored.</p>
 
-<h2 id="security">16. Security</h2>
-<p>Photos, group names and keys in the online features are encrypted on the phone with keys we don't have (the exceptions you choose are described in sections 5 and 8). Connections use TLS. Device keys sit in the phone's secure hardware (Secure Enclave or Keystore). Access to our systems and to moderation copies is limited to us and logged. If a breach puts your data at risk, we will tell you and the authorities as the law requires.</p>
+<h2 id="security">17. Security</h2>
+<p>Photos, group names and keys in the online features are encrypted on the phone with keys we don't have (the exceptions you choose are described in sections 5 and 9). Feed posts and Feed profiles are not encrypted, because they are meant to be seen (section 8); their files sit in private storage and are shown through links that expire after an hour. Connections use TLS. Device keys sit in the phone's secure hardware (Secure Enclave or Keystore). Access to our systems and to moderation copies is limited to us and logged. If a breach puts your data at risk, we will tell you and the authorities as the law requires.</p>
 
-<h2 id="rights">17. Your choices and rights</h2>
+<h2 id="rights">18. Your choices and rights</h2>
 <ul>
-  <li><b>See and take your data:</b> Settings → Manage account → Export my data gives you a machine-readable copy of what our server stores about your account. Your trips and photos are already on your phone, and you can save them from the app.</li>
-  <li><b>Delete your data:</b> Settings → Manage account → Delete account removes your account, devices, share links, your photos in group trips and your Cloud Backup from our server straight away. If you no longer have the phone, open the <a href="https://vacation-api.oliksplit.app/account/delete">account deletion page</a> and enter your recovery key: it is checked in your browser and never sent to us. What stays after deletion is listed in <a href="#retention">section 13</a>.</li>
-  <li><b>Turn things off:</b> Settings → Usage statistics; turn off a share link at any time; leave a group trip.</li>
+  <li><b>See and take your data:</b> Settings → Manage account → Export my data gives you a machine-readable copy of what our server stores about your account. It doesn't include your Feed data yet: write to us and we will send it. Your trips and photos are already on your phone, and you can save them from the app.</li>
+  <li><b>Delete your data:</b> Settings → Manage account → Delete account removes your account, devices, share links, your photos in group trips, your Cloud Backup and your Feed data (<a href="#feed-delete">section 8</a>) from our server straight away. If you no longer have the phone, open the <a href="https://vacation-api.oliksplit.app/account/delete">account deletion page</a> and enter your recovery key: it is checked in your browser and never sent to us. What stays after deletion is listed in <a href="#retention">section 14</a>.</li>
+  <li><b>Turn things off:</b> Settings → Usage statistics; turn off a share link at any time; leave a group trip; Settings → Feed for passport stamps, showing your passport and Feed notifications; delete a Feed post or comment at any time.</li>
   <li><b>Other rights:</b> depending on where you live, you can also ask us to correct your data, restrict or object to its use, withdraw consent, appeal our answer, or complain to your data-protection authority. See the <a href="#regions">regional sections</a>.</li>
 </ul>
 <p><b>How to ask.</b> Use the in-app controls, or write to <a href="mailto:ceoolik@gmail.com?subject=My%20Vacation%20privacy%20request">ceoolik@gmail.com</a>. Because accounts are anonymous, we can only link a request to an account through the app on your phone or your recovery key; we never ask for ID documents. We answer within 30 days or sooner where the law requires, and free of charge. You won't be treated differently for using your rights.</p>
 <p>We give everyone these rights, whether or not a privacy law applies to us where you live.</p>
 
-<h2 id="children">18. Children</h2>
+<h2 id="children">19. Children</h2>
 <p>My Vacation is meant for people aged 13 and over (or the higher age your country sets for using online services without a parent, listed in the <a href="#regions">regional sections</a>). It is not directed at children and we don't knowingly collect data from children under 13. Younger children may use the app on their own phone without the online features only with a parent. If you think a child has used an online feature without a parent's permission, write to us and we will delete the account.</p>
+<p><b>The Feed.</b> Looking at the Feed, sealing and following are for people 13 and over (or the age above). Posting and commenting are for people 16 and over: we ask for the birth year once, before the Feed opens, close the Feed for anyone under 13, keep the profile and passport of 13 to 15 year olds private, and refuse posts and comments from anyone younger. "Baby's first year" and "School year" trips can never be posted, and the community rules forbid photos that expose a child (names, schools, nudity).</p>
 
-<h2 id="regions">19. Regional sections</h2>
+<h2 id="regions">20. Regional sections</h2>
 <p>These sections add to the rest of the policy for people in the places named. If one of them gives you more protection, it applies.</p>
 
 <h3 id="eea-uk">European Economic Area, United Kingdom and Switzerland</h3>
@@ -194,24 +261,28 @@
 <table>
   <tr><th>Processing</th><th>Legal basis</th></tr>
   <tr><td>Account, share links, group trips, Cloud Backup, push notifications, purchase checks</td><td>Performance of our contract with you (the Terms)</td></tr>
+  <tr><td>The Feed: your profile, posts, comments, seals, follows, Activity, Feed notifications; passport stamps when you turn them on</td><td>Performance of our contract with you (the Terms). Passport stamps run only while you have them on, and you can turn them off at any time</td></tr>
+  <tr><td>Checking Feed posts, comments and profiles before they show, the age check with your birth year, telling group trip members about a post and taking it down at their request, blocks and hidden words</td><td>Our legitimate interest, and that of the people in the photos and of other users, in a safe Feed; our obligations under the Digital Services Act and the UK Online Safety Act</td></tr>
   <tr><td>Integrity checks, rate limits, server logs, crash reports, Remote Config</td><td>Our legitimate interest in a working, secure service</td></tr>
-  <tr><td>Usage statistics</td><td>Our legitimate interest in improving the app, with a right to object at any time in Settings (in the UK, the statistics exemption in the Privacy and Electronic Communications Regulations)</td></tr>
+  <tr><td>Usage statistics</td><td>In the EEA and Switzerland, your consent, asked once in the app and withdrawable at any time in Settings. In the UK, our legitimate interest in improving the app with the statistics exemption in the Privacy and Electronic Communications Regulations, and a right to object at any time in Settings</td></tr>
   <tr><td>Reports, moderation copies and evidence</td><td>Our legitimate interest, and that of the people affected, in keeping the service free of illegal content; our obligations under the Digital Services Act and the UK Online Safety Act. The reporter chooses whether to send a copy.</td></tr>
   <tr><td>Report a problem by email, answering your requests</td><td>Our legitimate interest in answering you; our legal obligation to answer rights requests</td></tr>
 </table>
 </div>
 <p>Where we rely on legitimate interest, we weighed it against your rights; ask us for details. Photos can reveal sensitive information (for example health or religion). We don't try to find it, we can't read encrypted photos, and moderation copies are used only to decide on a report.</p>
-<p><b>Your rights.</b> Access, rectification, erasure, restriction, data portability, objection (including to usage statistics), withdrawing consent, and not being subject to a decision based solely on automated processing with legal or similarly significant effects. The only automatic step we take is pausing a share link that gets several reports in a short time until a person checks it. You can complain to the data-protection authority where you live or work (<a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en">list of EU authorities</a>; in the UK, the <a href="https://ico.org.uk/make-a-complaint/">Information Commission</a> (formerly the ICO); in Switzerland, the <a href="https://www.edoeb.admin.ch/">FDPIC</a>).</p>
+<p><b>Your rights.</b> Access, rectification, erasure, restriction, data portability, objection (including to usage statistics), withdrawing consent, and not being subject to a decision based solely on automated processing with legal or similarly significant effects. Automatic steps: pausing a share link that gets several reports in a short time until a person checks it; taking down a Feed post when a member of the group trip it came from asks; and pausing new passport stamps after check-ins that would need impossible travel until a person looks. A person decides everything else on the Feed. You can complain to the data-protection authority where you live or work (<a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en">list of EU authorities</a>; in the UK, the <a href="https://ico.org.uk/make-a-complaint/">Information Commission</a> (formerly the ICO); in Switzerland, the <a href="https://www.edoeb.admin.ch/">FDPIC</a>).</p>
 <p><b>Do you have to give us data?</b> No law requires it. Without the account data the online features can't work; everything else in the app still does.</p>
 
 <h3 id="us">United States</h3>
-<p><b>Notice at collection (California and other states).</b> In the last 12 months we collected these categories of personal information, from you and your device, for the purposes in sections 4–12, and kept them for the periods in section 13:</p>
+<p><b>Notice at collection (California and other states).</b> In the last 12 months we collected these categories of personal information, from you and your device, for the purposes in sections 4–13, and kept them for the periods in section 14:</p>
 <ul>
-  <li>Identifiers: random account and installation IDs, device keys, push tokens, IP address (in logs);</li>
+  <li>Identifiers: random account and installation IDs, device keys, push tokens, IP address (in logs), your Feed nickname;</li>
+  <li>Characteristics: your birth year, if you set up a Feed profile (used only to check age);</li>
   <li>Commercial information: your subscription status from Apple or Google;</li>
   <li>Internet or other electronic network activity: usage statistics, crash reports, server logs;</li>
-  <li>Approximate location: a coarse region derived from the connection (usage statistics only);</li>
-  <li>Audio or visual information: photos you share, which are end-to-end encrypted except a chat preview you choose and copies sent with a report.</li>
+  <li>Approximate location: a coarse region derived from the connection (usage statistics), and, only if you turn on passport stamps, the country of your mobile network and of your connection;</li>
+  <li>Audio or visual information: photos you share, which are end-to-end encrypted except a chat preview you choose, copies sent with a report, and works you post to the Feed;</li>
+  <li>Other content you write on the Feed: post titles, comments, a tagline.</li>
 </ul>
 <p>We collect no sensitive personal information as defined by California law for the purpose of inferring characteristics about you, and no precise geolocation or biometric information.</p>
 <p><b>Do Not Sell or Share.</b> We do not sell personal information or share it for cross-context behavioural advertising, and have not done so in the last 12 months, including for consumers under 16. We don't use personal data for targeted advertising or for profiling that produces legal or similarly significant effects. So there is nothing to opt out of; we also treat a Global Privacy Control signal as an opt-out request.</p>
@@ -221,7 +292,7 @@
 <p><b>Do Not Track.</b> We don't track you across other websites or apps, so a browser's Do Not Track signal changes nothing on our pages.</p>
 
 <h3 id="canada">Canada and Québec</h3>
-<p>We handle personal information under PIPEDA and, for people in Québec, the Act respecting the protection of personal information in the private sector (Law 25). Oleksandr Uchytelev is the person in charge of the protection of personal information; contact <a href="mailto:ceoolik@gmail.com?subject=My%20Vacation%20privacy">ceoolik@gmail.com</a>. Before data leaves Québec, we assess whether it will be adequately protected; our providers are listed in section 14. You can access and correct your information, withdraw consent, ask us to stop disseminating it, and complain to the <a href="https://www.priv.gc.ca/en/report-a-concern/">Office of the Privacy Commissioner of Canada</a> or the <a href="https://www.cai.gouv.qc.ca/">Commission d'accès à l'information du Québec</a>.</p>
+<p>We handle personal information under PIPEDA and, for people in Québec, the Act respecting the protection of personal information in the private sector (Law 25). Oleksandr Uchytelev is the person in charge of the protection of personal information; contact <a href="mailto:ceoolik@gmail.com?subject=My%20Vacation%20privacy">ceoolik@gmail.com</a>. Before data leaves Québec, we assess whether it will be adequately protected; our providers are listed in section 15. You can access and correct your information, withdraw consent, ask us to stop disseminating it, and complain to the <a href="https://www.priv.gc.ca/en/report-a-concern/">Office of the Privacy Commissioner of Canada</a> or the <a href="https://www.cai.gouv.qc.ca/">Commission d'accès à l'information du Québec</a>. Usage statistics stay off until you allow them (section 12).</p>
 
 <h3 id="brazil">Brazil</h3>
 <p>Under the LGPD (Lei 13.709/2018) we process data on the bases of contract performance, legitimate interest and compliance with legal obligations, as described in the EEA table above. You have the rights in Art. 18 of the LGPD: confirmation and access, correction, anonymisation, blocking or deletion of unnecessary data, portability, information about who we share with, and revoking consent. Our data protection officer (encarregado) is Oleksandr Uchytelev, at <a href="mailto:ceoolik@gmail.com?subject=LGPD">ceoolik@gmail.com</a>. International transfers rely on the standard contractual clauses approved by the ANPD (Resolution CD/ANPD 19/2024) or another mechanism in Art. 33. You can complain to the <a href="https://www.gov.br/anpd/">ANPD</a>.</p>
@@ -229,37 +300,37 @@
 <h3 id="korea">Republic of Korea</h3>
 <p>This section is our privacy policy under Article 30 of the Personal Information Protection Act (PIPA).</p>
 <ul>
-  <li><b>Items, purposes and retention:</b> sections 4–13. We process only the minimum needed for the features you use.</li>
-  <li><b>Provision to third parties:</b> none, except as required by law (section 14).</li>
+  <li><b>Items, purposes and retention:</b> sections 4–14. We process only the minimum needed for the features you use.</li>
+  <li><b>Provision to third parties:</b> none, except as required by law (section 15).</li>
   <li><b>Entrustment of processing:</b> Railway (server hosting), Cloudflare (file storage, web delivery), Google (crash reports, usage statistics, settings, push notifications, Play Integrity), Apple (App Attest, push notifications), GitHub (these pages).</li>
-  <li><b>Overseas transfer:</b> the items in sections 4–11 are transferred over the network, when you use the feature, to Railway Corp. and Cloudflare, Inc. (USA), Google LLC (USA and worldwide) and Apple Inc. (USA), for the purposes and periods in sections 4–13. Contacts: each provider's privacy page. The transfer is needed to provide the service you asked for. You can refuse by not using the online features or by turning off usage statistics; the rest of the app still works.</li>
+  <li><b>Overseas transfer:</b> the items in sections 4–12 are transferred over the network, when you use the feature, to Railway Corp. and Cloudflare, Inc. (USA), Google LLC (USA and worldwide) and Apple Inc. (USA), for the purposes and periods in sections 4–14. Contacts: each provider's privacy page. The transfer is needed to provide the service you asked for. You can refuse by not using the online features or by turning off usage statistics; the rest of the app still works.</li>
   <li><b>Destruction:</b> when the retention period ends, electronic files are deleted so they can't be restored.</li>
-  <li><b>Automatic collection:</b> the app uses the Firebase SDK (section 11), not cookies. You can refuse in Settings → Usage statistics.</li>
+  <li><b>Automatic collection:</b> the app uses the Firebase SDK (section 12), not cookies. You can refuse in Settings → Usage statistics.</li>
   <li><b>Children:</b> we don't knowingly collect data from children under 14; if we learn of it without a legal guardian's consent, we delete it.</li>
   <li><b>Privacy officer:</b> Oleksandr Uchytelev, <a href="mailto:ceoolik@gmail.com?subject=PIPA">ceoolik@gmail.com</a>.</li>
   <li><b>Remedies:</b> Personal Information Dispute Mediation Committee (1833-6972, <a href="https://www.kopico.go.kr">kopico.go.kr</a>), KISA Privacy Infringement Report Center (118, <a href="https://privacy.kisa.or.kr">privacy.kisa.or.kr</a>), Supreme Prosecutors' Office (1301), Korean National Police Agency cyber bureau (182).</li>
 </ul>
 
 <h3 id="japan">Japan</h3>
-<p>We handle personal information under the Act on the Protection of Personal Information (APPI) for the purposes in sections 4–12. Data is provided to providers in the United States and other countries (section 14) as entrustment of processing. The United States has no comprehensive federal privacy law equivalent to the APPI; our providers protect data under their contractual commitments to us. Security measures are in section 16. You can ask us to disclose, correct, stop using or delete your personal data, or to tell you about records of provision to third parties, by writing to <a href="mailto:ceoolik@gmail.com?subject=APPI">ceoolik@gmail.com</a>. There is no fee.</p>
+<p>We handle personal information under the Act on the Protection of Personal Information (APPI) for the purposes in sections 4–13. Data is provided to providers in the United States and other countries (section 15) as entrustment of processing. The United States has no comprehensive federal privacy law equivalent to the APPI; our providers protect data under their contractual commitments to us. Security measures are in section 17. You can ask us to disclose, correct, stop using or delete your personal data, or to tell you about records of provision to third parties, by writing to <a href="mailto:ceoolik@gmail.com?subject=APPI">ceoolik@gmail.com</a>. There is no fee.</p>
 
 <h3 id="india">India</h3>
 <p>Under the Digital Personal Data Protection Act, 2023 and its Rules, you can ask for a summary of your data and who processed it, correction, completion, update and erasure, nominate someone to act for you, and have grievances addressed. Our grievance contact is Oleksandr Uchytelev, <a href="mailto:ceoolik@gmail.com?subject=DPDP%20grievance">ceoolik@gmail.com</a>; we answer within the time the Rules set. If you are not satisfied you may complain to the Data Protection Board of India. If you are under 18, use the online features only with a parent's permission. We don't track children, monitor their behaviour or target advertising at them.</p>
 
 <h3 id="turkey">Türkiye</h3>
-<p>This is our information notice under Article 10 of Law No. 6698 (KVKK). The data controller is Oleksandr Uchytelev. We collect data electronically through the app and our server, for the purposes in sections 4–12, on the legal grounds in Article 5(2) (performance of a contract, legal obligation, legitimate interest). We transfer it to the service providers in section 14, including abroad, under Article 9 safeguards (standard contracts). You have the rights in Article 11: to learn whether your data is processed, request information, request correction or deletion, object, and claim compensation. Send requests to <a href="mailto:ceoolik@gmail.com?subject=KVKK">ceoolik@gmail.com</a>; we answer within 30 days.</p>
+<p>This is our information notice under Article 10 of Law No. 6698 (KVKK). The data controller is Oleksandr Uchytelev. We collect data electronically through the app and our server, for the purposes in sections 4–13, on the legal grounds in Article 5(2) (performance of a contract, legal obligation, legitimate interest). We transfer it to the service providers in section 15, including abroad, under Article 9 safeguards (standard contracts). You have the rights in Article 11: to learn whether your data is processed, request information, request correction or deletion, object, and claim compensation. Send requests to <a href="mailto:ceoolik@gmail.com?subject=KVKK">ceoolik@gmail.com</a>; we answer within 30 days. Usage statistics are sent only with your explicit consent, asked in the app (section 12).</p>
 
 <h3 id="israel">Israel</h3>
-<p>We comply with the Protection of Privacy Law, 5741-1981, as amended (including Amendment 13). You are not legally required to give us data; the purposes are in sections 4–12 and the recipients in section 14. You can ask to see your data and to correct or delete it. You can complain to the <a href="https://www.gov.il/en/departments/the_privacy_protection_authority">Privacy Protection Authority</a>.</p>
+<p>We comply with the Protection of Privacy Law, 5741-1981, as amended (including Amendment 13). You are not legally required to give us data; the purposes are in sections 4–13 and the recipients in section 15. You can ask to see your data and to correct or delete it. You can complain to the <a href="https://www.gov.il/en/departments/the_privacy_protection_authority">Privacy Protection Authority</a>.</p>
 
 <h3 id="china">Mainland China</h3>
 <p>My Vacation is not distributed in mainland China.</p>
 
 <h3 id="other">Other countries</h3>
-<p>If you live elsewhere, for example in Indonesia, Vietnam, Ukraine, Saudi Arabia, the United Arab Emirates or another Gulf state, Australia or another country with a privacy law, you have the rights that law gives you. Write to us and we will answer within the time it requires.</p>
+<p>If you live elsewhere, for example in Indonesia, Vietnam, Ukraine, Saudi Arabia, the United Arab Emirates or another Gulf state, Australia or another country with a privacy law, you have the rights that law gives you. Write to us and we will answer within the time it requires. In Vietnam, usage statistics are sent only with your consent (section 12).</p>
 <p><b>Age for using online features without a parent</b> (where we know the law sets one): 13 in the US, UK, Belgium, Denmark, Estonia, Finland, Latvia, Malta, Portugal, Sweden, Iceland and Norway; 14 in Austria, Bulgaria, Cyprus, Italy, Lithuania, Spain, Korea, China and Québec; 15 in Czechia, France, Greece and Slovenia; 16 in the other EU countries and in Brazil (where accounts of people under 16 must be linked to a parent); 18 in India, Indonesia and wherever your law requires it.</p>
 
-<h2 id="changes">20. Changes and contact</h2>
+<h2 id="changes">21. Changes and contact</h2>
 <p>If this policy changes, the new version will be posted on this page with a new date. If a change matters for you, we will also tell you in the app or the store listing where we can, before it takes effect. Questions or requests: <a href="mailto:ceoolik@gmail.com?subject=My%20Vacation%20privacy">ceoolik@gmail.com</a>.</p>
 <p class="muted">English is the original version of this policy. <a href="terms.html">Terms of Use</a> · <a href="support.html">Support</a></p>
 </body>
